@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tutorial Lengkap Arduino IoT Cloud</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 20px;
+      background: #f9fbfd;
+      color: #222;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    header img {
+      max-width: 180px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-weight: 700;
+      color: #0079bf;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    section {
+      display: flex;
+      gap: 30px;
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    section:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    .img-column {
+      flex: 1 1 40%;
+      max-width: 350px;
+      text-align: center;
+    }
+    .img-column img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    .text-column {
+      flex: 1 1 55%;
+    }
+    h2 {
+      color: #005a99;
+      margin-top: 0;
+      font-weight: 700;
+    }
+    p {
+      line-height: 1.6;
+      font-size: 1rem;
+      color: #444;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 60px;
+      padding-bottom: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      section {
+        flex-direction: column !important;
+      }
+      .img-column, .text-column {
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .img-column {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="1.png" alt="Logo Arduino IoT Cloud" />
+    <h1>Tutorial Lengkap Arduino IoT Cloud</h1>
+    <p>Langkah demi langkah panduan untuk memulai dan mengelola proyek IoT menggunakan platform Arduino IoT Cloud.</p>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <div class="img-column">
+        <img src="2.png" alt="Halaman Login Arduino IoT Cloud" />
+      </div>
+      <div class="text-column">
+        <h2>1. Halaman Login Arduino IoT Cloud</h2>
+        <p>Untuk memulai menggunakan Arduino IoT Cloud, kamu harus masuk (login) terlebih dahulu ke platform. Halaman login ini menyediakan beberapa metode autentikasi yang mudah dan aman, termasuk login menggunakan email dan password, atau lewat akun Google dan Apple ID. Hal ini mempermudah pengguna dengan berbagai preferensi login. Setelah berhasil masuk, kamu akan dibawa ke halaman dashboard utama untuk mengelola perangkat dan proyek IoT-mu.</p>
+        <p>Pastikan kamu memiliki akun Arduino yang sudah terdaftar. Jika belum, kamu bisa mendaftar gratis dan langsung menggunakan layanan ini tanpa biaya tambahan untuk fitur dasar.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="img-column">
+        <img src="4.webp" alt="Dashboard Arduino IoT Cloud" />
+      </div>
+      <div class="text-column">
+        <h2>2. Dashboard Arduino IoT Cloud</h2>
+        <p>Setelah login, kamu akan melihat dashboard utama. Dashboard ini adalah pusat kontrol untuk semua perangkat IoT yang kamu kelola. Di sini kamu bisa membuat dan mengelola 'Things' (perangkat IoT), mengatur variabel yang berhubungan dengan sensor atau aktuator, serta membuat dan menyesuaikan dashboard visual untuk memantau data secara real-time.</p>
+        <p>Dashboard juga memudahkan kamu dalam melihat status perangkat, memonitor data sensor, dan menjalankan kontrol jarak jauh. Interface ini sangat user-friendly sehingga cocok untuk pemula maupun pengembang berpengalaman yang ingin membuat aplikasi IoT secara cepat dan mudah.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="img-column">
+        <img src="3.png" alt="Setup Variabel Arduino IoT" />
+      </div>
+      <div class="text-column">
+        <h2>3. Setup dan Daftar Variabel IoT</h2>
+        <p>Variabel IoT adalah data yang dikirim atau diterima oleh perangkatmu, misalnya sensor suhu, kelembaban, status LED, dan lainnya. Pada bagian ini, kamu dapat menambahkan variabel baru, mengatur tipe datanya (seperti integer, float, boolean), serta menentukan apakah variabel itu bisa dibaca, ditulis, atau keduanya.</p>
+        <p>Pengaturan variabel ini penting agar komunikasi antara perangkat Arduino dan Cloud berjalan lancar. Misalnya, variabel yang berupa sensor suhu akan diupdate secara otomatis oleh perangkat, sedangkan variabel switch LED bisa dikendalikan dari dashboard. Dengan mengelola variabel ini, kamu bisa mengontrol perangkat IoT dengan lebih fleksibel dan sesuai kebutuhan aplikasi.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="img-column">
+        <img src="5.png" alt="Kode Sketch Arduino IoT Cloud" />
+      </div>
+      <div class="text-column">
+        <h2>4. Kode Sketch Arduino dengan Cloud Variables</h2>
+        <p>Setelah variabel didefinisikan di Cloud, langkah berikutnya adalah membuat kode program Arduino yang menghubungkan perangkat dengan Arduino IoT Cloud. Contoh sketch yang ditampilkan sudah mengikutsertakan library <code>ArduinoIoTCloud.h</code> dan file <code>thingProperties.h</code> yang berisi konfigurasi variabel cloud.</p>
+        <p>Kode ini biasanya dimulai dengan inisialisasi serial komunikasi untuk debugging, menghubungkan perangkat ke jaringan WiFi, dan mengatur fungsi callback untuk memperbarui variabel saat terjadi perubahan. Dengan sketch ini, perangkatmu dapat mengirim data sensor ke Cloud dan menerima perintah dari dashboard secara real-time.</p>
+        <p>Pastikan kamu menggunakan board Arduino yang kompatibel dengan IoT Cloud seperti Arduino MKR WiFi 1010 atau Nano 33 IoT untuk memanfaatkan fitur ini secara maksimal.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="img-column">
+        <img src="6.jpeg" alt="Dashboard Switch Arduino IoT" />
+      </div>
+      <div class="text-column">
+        <h2>5. Dashboard Kontrol IoT</h2>
+        <p>Dashboard memungkinkan kamu membuat berbagai widget visual seperti switch, slider, grafik, dan lainnya untuk berinteraksi langsung dengan perangkat IoT. Pada gambar terlihat widget switch yang bisa digunakan untuk menghidupkan atau mematikan LED secara remote melalui internet.</p>
+        <p>Kamu cukup drag & drop widget di editor dashboard, lalu hubungkan dengan variabel IoT yang sudah dibuat sebelumnya. Ini sangat memudahkan pembuatan antarmuka kontrol tanpa harus menulis kode frontend secara manual. Dashboard ini bisa diakses dari berbagai perangkat seperti komputer, tablet, atau smartphone sehingga kontrol IoT jadi sangat fleksibel dan praktis.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2025 Tutorial Arduino IoT Cloud. Dibuat oleh G
+  </footer>
+</body>
+</html>
